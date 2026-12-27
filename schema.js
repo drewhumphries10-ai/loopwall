@@ -60,7 +60,7 @@ export const SCENES = {
 };
 
 const defaults = list => Object.fromEntries(list.map(p => [p.key, p.def]));
-export const BASE = { ...defaults(PICTURE), ...defaults(FRAMING), ...defaults(PLAYBACK), trimStart: 0, trimEnd: 0, muted: false };
+export const BASE = { ...defaults(PICTURE), ...defaults(FRAMING), ...defaults(PLAYBACK), trimStart: 0, trimEnd: 0, muted: false, crop: null };
 
 /** Fills in whatever a saved wallpaper leaves out. */
 export function complete(saved = {}, scene = null) {

@@ -10,9 +10,9 @@ const FX = `#version 300 es
 precision highp float; in vec2 p; out vec4 o;
 uniform sampler2D uA,uB,uMask; uniform float uMix,uT,uHasMask,uFlip,uPixel; uniform vec4 uRect; uniform vec2 uRes; uniform vec3 uBg;
 uniform vec3 uWaves,uSway,uHaze; uniform vec4 uRip[12]; uniform float uRipple; uniform vec3 uCam; uniform vec2 uGlitch,uScan,uVig; uniform float uChroma,uGrain,uLight,uHue;
-uniform vec4 uFog; uniform float uFogT;
+uniform vec4 uFog; uniform float uFogT; uniform vec4 uCrop;
 ${NOISE}
-vec3 pic(vec2 uv){ uv=clamp(uv,.0005,.9995); vec3 a=texture(uA,uv).rgb; return uMix>0.?mix(a,texture(uB,uv).rgb,uMix):a; }
+vec3 pic(vec2 uv){ uv=clamp(uv,uCrop.xy+.0005,uCrop.zw-.0005); vec3 a=texture(uA,uv).rgb; return uMix>0.?mix(a,texture(uB,uv).rgb,uMix):a; }
 void main(){
   vec2 q=p; float asp=uRes.x/uRes.y;
   if(uScan.y>0.){ vec2 c=q-.5; q=.5+c*(1.+uScan.y*.35*dot(c,c)); }
@@ -20,7 +20,7 @@ void main(){
   if(uPixel>0.){ vec2 g=uRes/uPixel; q=(floor(q*g)+.5)/g; }
   q=.5+(q-.5)/uCam.z+uCam.xy;
   vec2 uv=(q-uRect.xy)/uRect.zw; if(uFlip>.5) uv.x=1.-uv.x;
-  float inside=step(-.0001,uv.x)*step(-.0001,uv.y)*step(uv.x,1.0001)*step(uv.y,1.0001);
+  float inside=step(uCrop.x-.0001,uv.x)*step(uCrop.y-.0001,uv.y)*step(uv.x,uCrop.z+.0001)*step(uv.y,uCrop.w+.0001);
   float m=uHasMask>.5?texture(uMask,clamp(uv,0.,1.)).r:1.;
   vec2 d=vec2(0);
   if(uWaves.x>0.){ float k=22./uWaves.y,t=uWaves.z; d+=m*uWaves.x*.012*vec2(sin(uv.y*k*1.7+t*1.3)+.5*sin(uv.y*k*3.1-t*2.1+uv.x*k),.6*sin(uv.x*k+t*1.7)+.4*sin((uv.x+uv.y)*k*1.9-t)); }
