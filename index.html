@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loopwall: live wallpapers for Windows</title>
+<meta name="description" content="Use videos, YouTube links, GIFs and pictures as the wallpaper on your Windows PC. They loop behind your desktop icons.">
+<meta property="og:title" content="Loopwall: live wallpapers for Windows">
+<meta property="og:description" content="Use videos, YouTube links, GIFs and pictures as the wallpaper on your Windows PC.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://drewhumphries10-ai.github.io/loopwall/">
+<meta property="og:image" content="https://drewhumphries10-ai.github.io/loopwall/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="site.css">
+</head>
+<body data-scene="ocean">
+
+<header id="hero">
+  <div id="stage"><div class="layer" style="background:url(poster.jpg) center/cover"></div></div>
+  <div class="intro">
+    <h1>Loopwall</h1>
+    <p>Put a video, a YouTube link or a picture behind your desktop icons, and it loops there while you use your PC.</p>
+    <a class="get" href="Loopwall.exe" download>Download for Windows</a>
+    <p class="small" id="fine">Free, 57 MB, for Windows 11. There is nothing else to install.</p>
+  </div>
+  <form id="bar" aria-label="Try a wallpaper on this page">
+    <div id="scenes" role="group" aria-label="Built-in scenes"></div>
+    <div class="try">
+      <input id="link" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="Try it here: paste a YouTube link" aria-label="Paste a YouTube, video or picture link" aria-describedby="note">
+      <button type="submit">Play</button>
+      <label class="file" tabindex="0">Choose a file<input id="file" type="file" accept="video/*,image/*" tabindex="-1"></label>
+    </div>
+    <div class="tools">
+      <button type="button" id="pause" aria-label="Pause"></button>
+      <button type="button" id="sound" aria-label="Turn sound on" hidden></button>
+      <button type="button" id="full" aria-label="Full screen"></button>
+    </div>
+    <p id="note" role="status"></p>
+  </form>
+</header>
+
+<main>
+  <section class="app">
+    <img src="app.webp" width="1464" height="861" alt="The Loopwall window: a box for links at the top, a grid of wallpapers, and settings for the chosen one on the right">
+    <div class="facts">
+      <div><h2>Almost anything can be a wallpaper</h2><p>YouTube and Vimeo links, MP4 and WebM clips, GIFs, pictures, web pages and six built-in scenes.</p></div>
+      <div><h2>Loops you can’t see</h2><p>Trim a clip to the part you like and blend the end into the start.</p></div>
+      <div><h2>Every monitor</h2><p>A different wallpaper on each, one stretched across all of them, or the same one everywhere.</p></div>
+      <div><h2>Effects and playlists</h2><p>Add rain, snow, water, fog, a clock or a music visualiser. Change wallpapers on a timer or by time of day.</p></div>
+    </div>
+  </section>
+
+  <section class="setup" id="setup">
+    <h2>Set it up</h2>
+    <ol>
+      <li><b>Save the file somewhere it can stay,</b> such as your Documents folder. That one file is the whole app.</li>
+      <li><b>Open it.</b> Windows will probably warn you, because Loopwall is a home-made app without a paid signature. If you trust the person who sent you this page, choose <em>More info</em>, then <em>Run anyway</em>.</li>
+      <li><b>Paste a link in the box at the top,</b> or drop a clip or picture onto the window.</li>
+      <li><b>Click your monitor at the top left,</b> then double-click a wallpaper to use it.</li>
+    </ol>
+    <a class="get" href="Loopwall.exe" download>Download for Windows</a>
+  </section>
+
+  <section class="know">
+    <h2>Good to know</h2>
+    <dl>
+      <div><dt>Games</dt><dd>Wallpapers pause while a game or video fills the screen.</dd></div>
+      <div><dt>YouTube links</dt><dd>They play from YouTube, so they need the internet. A few videos are blocked from playing outside YouTube, and the app tells you when that happens.</dd></div>
+      <div><dt>MKV, AVI and other formats</dt><dd>These need a free tool called ffmpeg. Open Terminal, run <code>winget install Gyan.FFmpeg</code>, then restart Loopwall.</dd></div>
+      <div><dt>Closing it</dt><dd>Closing the window keeps the wallpaper going. To stop it, right-click the icon near the clock and choose Quit.</dd></div>
+      <div><dt>Removing it</dt><dd>Turn off Start with Windows in Settings, quit, then delete Loopwall.exe. Your library is in <code>%LOCALAPPDATA%\Loopwall</code>. Delete that too if you don’t want to keep it.</dd></div>
+      <div><dt>Windows 10</dt><dd>Loopwall was made and tested on Windows 11. It may work on Windows 10, but nobody has tried it yet.</dd></div>
+    </dl>
+  </section>
+</main>
+
+<script type="module" src="site.js"></script>
+</body>
+</html>
